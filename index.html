@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Joss Peluquería — Tu Estilo, Nuestra Pasión</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #C4A265;
+      --gold-light: #D4B97A;
+      --gold-dark: #A8874D;
+      --black: #0A0A0A;
+      --charcoal: #1A1A1A;
+      --smoke: #2A2A2A;
+      --ash: #8A8A8A;
+      --cream: #F5F0E8;
+      --white: #FAFAFA;
+      --rose: #C4787A;
+      --rose-soft: rgba(196,120,122,0.1);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--black);
+      color: var(--white);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ═══ GRAIN OVERLAY ═══ */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ═══ NAVIGATION ═══ */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      padding: 1.5rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    nav.scrolled {
+      background: rgba(10,10,10,0.95);
+      backdrop-filter: blur(20px);
+      padding: 1rem 3rem;
+      border-bottom: 1px solid rgba(196,162,101,0.1);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+      text-decoration: none;
+    }
+
+    .nav-logo span {
+      font-weight: 400;
+      font-style: italic;
+      color: var(--white);
+      font-size: 0.85em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--ash);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--gold);
+      transition: width 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      background: transparent !important;
+      border: 1px solid var(--gold) !important;
+      color: var(--gold) !important;
+      padding: 0.6rem 1.8rem !important;
+      font-size: 0.8rem !important;
+      letter-spacing: 0.15em !important;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-family: 'DM Sans', sans-serif;
+      text-decoration: none;
+    }
+
+    .nav-cta:hover {
+      background: var(--gold) !important;
+      color: var(--black) !important;
+    }
+
+    /* ═══ HERO ═══ */
+    .hero {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: 
+        radial-gradient(ellipse at 70% 50%, rgba(196,162,101,0.08) 0%, transparent 60%),
+        radial-gradient(ellipse at 20% 80%, rgba(196,120,122,0.05) 0%, transparent 50%),
+        var(--black);
+    }
+
+    .hero-line {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 1px;
+      height: 100%;
+      background: linear-gradient(to bottom, transparent, rgba(196,162,101,0.2), transparent);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 8vw;
+      max-width: 900px;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.3s forwards;
+    }
+
+    .hero-tag::before {
+      content: '';
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-weight: 400;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.5s forwards;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-desc {
+      font-size: 1.1rem;
+      font-weight: 300;
+      line-height: 1.7;
+      color: var(--ash);
+      max-width: 500px;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.7s forwards;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.9s forwards;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      background: var(--gold);
+      color: var(--black);
+      padding: 1rem 2.5rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(196,162,101,0.25);
+    }
+
+    .btn-secondary {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      transition: color 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-secondary:hover { color: var(--gold); }
+
+    .hero-float {
+      position: absolute;
+      right: 8vw;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+      opacity: 0;
+      animation: fadeIn 1.2s 1.2s forwards;
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(196,162,101,0.15);
+      backdrop-filter: blur(20px);
+      padding: 2.5rem;
+      width: 320px;
+      text-align: center;
+    }
+
+    .hero-card-icon {
+      width: 60px;
+      height: 60px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.2rem;
+      font-size: 1.5rem;
+    }
+
+    .hero-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-card p {
+      font-size: 0.85rem;
+      color: var(--ash);
+      line-height: 1.5;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-card-btn {
+      width: 100%;
+      padding: 0.85rem;
+      background: var(--gold);
+      color: var(--black);
+      border: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .hero-card-btn:hover {
+      background: var(--gold-light);
+    }
+
+    /* ═══ SERVICES ═══ */
+    .services {
+      padding: 8rem 8vw;
+      position: relative;
+    }
+
+    .section-header {
+      margin-bottom: 5rem;
+    }
+
+    .section-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .section-tag::before {
+      content: '';
+      width: 30px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 400;
+      line-height: 1.2;
+    }
+
+    .section-title em { font-style: italic; color: var(--gold); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .service-card {
+      background: var(--charcoal);
+      padding: 3rem 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.03);
+    }
+
+    .service-card:hover {
+      background: var(--smoke);
+      transform: translateY(-4px);
+      border-color: rgba(196,162,101,0.2);
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+
+    .service-card:hover::before { opacity: 1; }
+
+    .service-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      color: rgba(196,162,101,0.1);
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 1.5rem;
+    }
+
+    .service-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+    }
+
+    .service-card p {
+      font-size: 0.9rem;
+      color: var(--ash);
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .service-price {
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    /* ═══ BOOKING SECTION ═══ */
+    .booking {
+      padding: 8rem 8vw;
+      background: linear-gradient(180deg, var(--black), var(--charcoal));
+      position: relative;
+    }
+
+    .booking-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+
+    .booking-form {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(196,162,101,0.12);
+      padding: 3rem;
+    }
+
+    .form-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .form-sub {
+      font-size: 0.85rem;
+      color: var(--ash);
+      margin-bottom: 2.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ash);
+      margin-bottom: 0.6rem;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      transition: border-color 0.3s;
+      outline: none;
+      -webkit-appearance: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: var(--gold);
+    }
+
+    .form-group select option {
+      background: var(--charcoal);
+      color: var(--white);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-submit {
+      width: 100%;
+      padding: 1rem;
+      background: var(--gold);
+      color: var(--black);
+      border: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 0.5rem;
+    }
+
+    .form-submit:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(196,162,101,0.2);
+    }
+
+    .booking-info h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 400;
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+
+    .booking-info h2 em { font-style: italic; color: var(--gold); }
+
+    .booking-info > p {
+      font-size: 1rem;
+      color: var(--ash);
+      line-height: 1.7;
+      margin-bottom: 3rem;
+    }
+
+    .booking-features {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .booking-feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.2rem;
+    }
+
+    .booking-feature-icon {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      border: 1px solid rgba(196,162,101,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      color: var(--gold);
+    }
+
+    .booking-feature h4 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    .booking-feature p {
+      font-size: 0.82rem;
+      color: var(--ash);
+      line-height: 1.5;
+    }
+
+    /* ═══ TESTIMONIALS ═══ */
+    .testimonials {
+      padding: 8rem 8vw;
+      background: var(--charcoal);
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 4rem;
+    }
+
+    .testimonial {
+      padding: 2.5rem;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.04);
+      position: relative;
+    }
+
+    .testimonial::before {
+      content: '"';
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem;
+      color: rgba(196,162,101,0.15);
+      position: absolute;
+      top: 0.5rem;
+      left: 1.5rem;
+      line-height: 1;
+    }
+
+    .testimonial-text {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.8);
+      margin-bottom: 1.5rem;
+      font-style: italic;
+      position: relative;
+      z-index: 1;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .testimonial-avatar {
+      width: 40px;
+      height: 40px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: var(--black);
+      font-size: 0.85rem;
+    }
+
+    .testimonial-name {
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .testimonial-stars {
+      color: var(--gold);
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+    }
+
+    /* ═══ LOCATION ═══ */
+    .location {
+      padding: 8rem 8vw;
+      background: var(--black);
+    }
+
+    .location-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      margin-top: 4rem;
+    }
+
+    .location-map {
+      background: var(--charcoal);
+      height: 400px;
+      border: 1px solid rgba(196,162,101,0.1);
+      overflow: hidden;
+    }
+
+    .location-map iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      filter: grayscale(1) invert(1) contrast(0.9) brightness(0.6);
+    }
+
+    .location-details {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2rem;
+    }
+
+    .location-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.2rem;
+    }
+
+    .location-icon {
+      font-size: 1.2rem;
+      color: var(--gold);
+      min-width: 24px;
+      padding-top: 2px;
+    }
+
+    .location-item h4 {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ash);
+      margin-bottom: 0.4rem;
+    }
+
+    .location-item p {
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    .location-social {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .social-link {
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(196,162,101,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 1rem;
+      transition: all 0.3s;
+    }
+
+    .social-link:hover {
+      background: var(--gold);
+      color: var(--black);
+    }
+
+    /* ═══ WHATSAPP FLOAT ═══ */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 999;
+      width: 60px;
+      height: 60px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      color: white;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+      transition: all 0.3s;
+      animation: pulse 2s infinite;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 30px rgba(37,211,102,0.5);
+    }
+
+    /* ═══ FOOTER ═══ */
+    footer {
+      padding: 4rem 8vw 2rem;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .footer-logo span { font-weight: 400; font-style: italic; color: var(--ash); }
+
+    footer p {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.3);
+      margin-top: 2rem;
+    }
+
+    .footer-tagline {
+      font-size: 0.85rem;
+      color: var(--ash);
+      margin-bottom: 1.5rem;
+      font-style: italic;
+    }
+
+    /* ═══ BADGE ═══ */
+    .powered-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: rgba(196,162,101,0.05);
+      border: 1px solid rgba(196,162,101,0.15);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: var(--ash);
+      margin-top: 1.5rem;
+    }
+
+    .powered-badge strong {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* ═══ ANIMATIONS ═══ */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.4); }
+      50% { box-shadow: 0 4px 30px rgba(37,211,102,0.6); }
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ═══ RESPONSIVE ═══ */
+    @media (max-width: 968px) {
+      .hero-float { display: none; }
+      .services-grid { grid-template-columns: 1fr; }
+      .booking-wrapper { grid-template-columns: 1fr; gap: 3rem; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .location-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      nav { padding: 1rem 1.5rem; }
+      .hero-content { padding: 0 1.5rem; }
+      .services, .booking, .testimonials, .location { padding: 4rem 1.5rem; }
+    }
+
+    /* ═══ MODAL ═══ */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .modal {
+      background: var(--charcoal);
+      border: 1px solid rgba(196,162,101,0.2);
+      padding: 3rem;
+      max-width: 500px;
+      width: 90%;
+      text-align: center;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+      background: none;
+      border: none;
+      color: var(--ash);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .modal h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .modal p {
+      font-size: 0.9rem;
+      color: var(--ash);
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+
+    .modal .checkmark {
+      width: 70px;
+      height: 70px;
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: var(--gold);
+      margin: 0 auto 1.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a href="#" class="nav-logo">JOSS <span>Peluquería</span></a>
+    <ul class="nav-links">
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#agendar">Agendar</a></li>
+      <li><a href="#testimonios">Reseñas</a></li>
+      <li><a href="#ubicacion">Ubicación</a></li>
+    </ul>
+    <a href="#agendar" class="nav-cta">Reservar Cita</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-line"></div>
+    <div class="hero-content">
+      <p class="hero-tag">Engativá · Villas de Granada</p>
+      <h1>Tu estilo,<br>nuestra <em>pasión</em></h1>
+      <p class="hero-desc">Más de 10 años transformando looks en el corazón de Engativá. Reserva tu cita online y llega directo a la silla.</p>
+      <div class="hero-actions">
+        <a href="#agendar" class="btn-primary">
+          Agendar Cita
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="#servicios" class="btn-secondary">
+          Ver Servicios ↓
+        </a>
+      </div>
+    </div>
+    <div class="hero-float">
+      <div class="hero-card">
+        <div class="hero-card-icon">✂️</div>
+        <h3>¿Cita rápida?</h3>
+        <p>Selecciona servicio, elige hora y listo. Sin llamadas, sin esperas.</p>
+        <button class="hero-card-btn" onclick="document.getElementById('agendar').scrollIntoView({behavior:'smooth'})">RESERVAR AHORA</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="servicios">
+    <div class="section-header fade-in">
+      <p class="section-tag">Nuestros Servicios</p>
+      <h2 class="section-title">Lo que hacemos<br><em>mejor que nadie</em></h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card fade-in">
+        <div class="service-number">01</div>
+        <h3>Corte & Estilo</h3>
+        <p>Cortes modernos, clásicos y de tendencia. Asesoría personalizada para encontrar tu look ideal.</p>
+        <span class="service-price">Desde $25.000</span>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-number">02</div>
+        <h3>Color & Mechas</h3>
+        <p>Técnicas de balayage, mechas californianas, tintes fantasía y cobertura de canas premium.</p>
+        <span class="service-price">Desde $80.000</span>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-number">03</div>
+        <h3>Tratamientos</h3>
+        <p>Keratina brasileña, botox capilar, hidratación profunda. Recupera la vida de tu cabello.</p>
+        <span class="service-price">Desde $60.000</span>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-number">04</div>
+        <h3>Manicure & Pedicure</h3>
+        <p>Semipermanente, gel, diseños artísticos. Manos y pies impecables para toda ocasión.</p>
+        <span class="service-price">Desde $20.000</span>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-number">05</div>
+        <h3>Maquillaje</h3>
+        <p>Social, de novias, para eventos especiales. Productos profesionales de alta duración.</p>
+        <span class="service-price">Desde $50.000</span>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-number">06</div>
+        <h3>Barba & Cejas</h3>
+        <p>Perfilado de cejas, diseño de barba, depilación facial con hilo o cera.</p>
+        <span class="service-price">Desde $15.000</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section class="booking" id="agendar">
+    <div class="booking-wrapper">
+      <div class="booking-info fade-in">
+        <div class="section-tag">Agenda Online</div>
+        <h2>Olvídate de<br>llamar y <em>esperar</em></h2>
+        <p>Reserva tu cita en 30 segundos. Recibes confirmación por WhatsApp y un recordatorio antes de tu cita para que nunca se te olvide.</p>
+        <div class="booking-features">
+          <div class="booking-feature">
+            <div class="booking-feature-icon">📱</div>
+            <div>
+              <h4>Confirmación inmediata</h4>
+              <p>Recibe tu cita confirmada directo al WhatsApp</p>
+            </div>
+          </div>
+          <div class="booking-feature">
+            <div class="booking-feature-icon">⏰</div>
+            <div>
+              <h4>Recordatorio automático</h4>
+              <p>Te avisamos 24h y 1h antes de tu cita</p>
+            </div>
+          </div>
+          <div class="booking-feature">
+            <div class="booking-feature-icon">✨</div>
+            <div>
+              <h4>Sin esperas</h4>
+              <p>Llegas a tu hora y pasas directo a la silla</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="booking-form fade-in">
+        <h3 class="form-title">Reserva tu cita</h3>
+        <p class="form-sub">Completa el formulario y te confirmamos por WhatsApp</p>
+        <form id="bookingForm" onsubmit="handleBooking(event)">
+          <div class="form-group">
+            <label>Nombre completo</label>
+            <input type="text" placeholder="Ej: María García" required>
+          </div>
+          <div class="form-group">
+            <label>WhatsApp</label>
+            <input type="tel" placeholder="Ej: 310 123 4567" required>
+          </div>
+          <div class="form-group">
+            <label>Servicio</label>
+            <select required>
+              <option value="">Selecciona un servicio</option>
+              <option>Corte & Estilo</option>
+              <option>Color & Mechas</option>
+              <option>Tratamiento Capilar</option>
+              <option>Manicure & Pedicure</option>
+              <option>Maquillaje</option>
+              <option>Barba & Cejas</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Fecha</label>
+              <input type="date" required>
+            </div>
+            <div class="form-group">
+              <label>Hora</label>
+              <select required>
+                <option value="">Hora</option>
+                <option>9:00 AM</option>
+                <option>9:30 AM</option>
+                <option>10:00 AM</option>
+                <option>10:30 AM</option>
+                <option>11:00 AM</option>
+                <option>11:30 AM</option>
+                <option>12:00 PM</option>
+                <option>2:00 PM</option>
+                <option>2:30 PM</option>
+                <option>3:00 PM</option>
+                <option>3:30 PM</option>
+                <option>4:00 PM</option>
+                <option>4:30 PM</option>
+                <option>5:00 PM</option>
+                <option>5:30 PM</option>
+                <option>6:00 PM</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="form-submit">Confirmar Cita →</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials" id="testimonios">
+    <div class="section-header fade-in">
+      <p class="section-tag">Lo que dicen</p>
+      <h2 class="section-title">Nuestros clientes<br><em>nos respaldan</em></h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial fade-in">
+        <p class="testimonial-text">Llevo 5 años yendo a Joss y no lo cambio por nada. Siempre salen con ideas nuevas para mi pelo y el trato es increíble.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">CL</div>
+          <div>
+            <div class="testimonial-name">Carolina López</div>
+            <div class="testimonial-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial fade-in">
+        <p class="testimonial-text">Lo mejor es poder agendar sin llamar. Llego a mi hora, me atienden de una y quedo espectacular. Súper recomendado.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">AM</div>
+          <div>
+            <div class="testimonial-name">Andrea Martínez</div>
+            <div class="testimonial-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial fade-in">
+        <p class="testimonial-text">Me hicieron un balayage que parecía de salón de norte de Bogotá pero a precio justo. La calidad es impresionante.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">LR</div>
+          <div>
+            <div class="testimonial-name">Laura Rodríguez</div>
+            <div class="testimonial-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATION -->
+  <section class="location" id="ubicacion">
+    <div class="section-header fade-in">
+      <p class="section-tag">Encuéntranos</p>
+      <h2 class="section-title">En el corazón de<br><em>Villas de Granada</em></h2>
+    </div>
+    <div class="location-grid">
+      <div class="location-map fade-in">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3976.3!2d-74.13!3d4.72!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNMKwNDMnMTIuMCJOIDc0wrAwNyc0OC4wIlc!5e0!3m2!1ses!2sco!4v1" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="location-details fade-in">
+        <div class="location-item">
+          <div class="location-icon">📍</div>
+          <div>
+            <h4>Dirección</h4>
+            <p>Villas de Granada, Engativá<br>Bogotá, Colombia</p>
+          </div>
+        </div>
+        <div class="location-item">
+          <div class="location-icon">🕐</div>
+          <div>
+            <h4>Horario</h4>
+            <p>Lunes a Sábado: 9:00 AM — 7:00 PM<br>Domingos: Cerrado</p>
+          </div>
+        </div>
+        <div class="location-item">
+          <div class="location-icon">📞</div>
+          <div>
+            <h4>Contacto</h4>
+            <p>WhatsApp: 310 000 0000<br>@josspeluqueria</p>
+          </div>
+        </div>
+        <div class="location-social">
+          <a href="https://www.facebook.com/PeluqueriaJoss/" target="_blank" class="social-link">f</a>
+          <a href="#" class="social-link">📷</a>
+          <a href="#" class="social-link">💬</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">JOSS <span>Peluquería</span></div>
+    <p class="footer-tagline">Tu estilo, nuestra pasión — desde Engativá para el mundo.</p>
+    <div class="powered-badge">
+      Diseñado por <strong>NevadaTech.co</strong> — Soluciones digitales para tu negocio
+    </div>
+    <p>© 2025 Joss Peluquería. Todos los derechos reservados.</p>
+  </footer>
+
+  <!-- WHATSAPP FLOAT -->
+  <a href="https://wa.me/57310000000?text=Hola%20Joss%20Peluquería%2C%20quiero%20agendar%20una%20cita" class="whatsapp-float" target="_blank">💬</a>
+
+  <!-- CONFIRMATION MODAL -->
+  <div class="modal-overlay" id="confirmModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <div class="checkmark">✓</div>
+      <h3>¡Cita Reservada!</h3>
+      <p>En unos minutos recibirás la confirmación por WhatsApp con todos los detalles de tu cita. ¡Te esperamos!</p>
+      <button class="form-submit" onclick="closeModal()" style="margin-top:0">Entendido</button>
+    </div>
+  </div>
+
+  <script>
+    // Scroll nav
+    const nav = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Intersection Observer for fade-in
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 100);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Booking form
+    function handleBooking(e) {
+      e.preventDefault();
+      document.getElementById('confirmModal').classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('confirmModal').classList.remove('active');
+    }
+
+    // Set min date to today
+    const dateInput = document.querySelector('input[type="date"]');
+    if (dateInput) {
+      dateInput.min = new Date().toISOString().split('T')[0];
+    }
+  </script>
+
+</body>
+</html>
